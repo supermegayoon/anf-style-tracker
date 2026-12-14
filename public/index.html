@@ -491,8 +491,19 @@ function applyStatic(){
 const BRAND = { anf: 'A&F', hol: 'HCO', gh: 'GH' };
 const FAMILY = { Black:'#1d1d1f', White:'#f2efe8', Grey:'#9aa0a6', Gray:'#9aa0a6', Blue:'#3b5b9a', Navy:'#1f2c4c', Green:'#4f6b3a', Brown:'#7a5233', Tan:'#c2a27a', Beige:'#d8c6a6', Red:'#b23a32', Pink:'#e3a1b4', Purple:'#6e4f8f', Yellow:'#e2c14a', Orange:'#d97a32', Cream:'#efe6d2', Multi:'linear-gradient(135deg,#d97a32,#3b5b9a,#4f6b3a)' };
 const swatch = f => '<span class="sw" style="background:' + (FAMILY[f] || 'var(--sunk)') + '" title="' + esc(f) + '"></span>';
+// Some styles list a lifestyle shot first (…_life1) that the image server does not serve. On a failed load,
+// try the same style's model shot, then its product shot, and finally show an empty frame instead of broken alt text.
+window.phFallback = function(img){
+  const tries = ['_model1', '_model2', '_prod1'];
+  const n = +(img.dataset.fb || 0);
+  const m = img.src.match(/_(life|model|prod)\d+(?=\?|$)/);
+  let next = null;
+  for (let i = n; i < tries.length; i++) { if (!m || m[0] !== tries[i]) { next = i; break; } }
+  if (m && next != null) { img.dataset.fb = next + 1; img.src = img.src.replace(m[0], tries[next]); return; }
+  img.onerror = null; img.removeAttribute('src'); img.alt = ''; img.style.visibility = 'hidden';
+};
 const heroUrl = (s, w) => s && s.img ? s.img + '?wid=' + w + '&qlt=80' : '';
-const photo = (c, cls) => c && c.thumb ? '<span class="ph ' + (cls || '') + '"><img src="' + esc(c.thumb) + '" alt="' + esc(c.color) + '" loading="lazy" referrerpolicy="no-referrer"></span>'
+const photo = (c, cls) => c && c.thumb ? '<span class="ph ' + (cls || '') + '"><img src="' + esc(c.thumb) + '" alt="' + esc(c.color) + '" loading="lazy" referrerpolicy="no-referrer" onerror="phFallback(this)"></span>'
   : '<span class="ph ' + (cls || '') + '" style="background:' + (FAMILY[c && c.family] || 'var(--sunk)') + ';opacity:.55"></span>';
 const SIZE_ORDER = ['XXXS','XXS','XS','S','M','L','XL','XXL','XXXL','1X','2X','3X','ONE SIZE','OS'];
 const SEC_ORDER = ['XXShort','XShort','Extra Short','Short','Petite','Regular','Long','XLong','Extra Long','Tall'];
