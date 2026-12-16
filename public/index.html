@@ -55,6 +55,54 @@ header.top p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .teambar button span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .teambar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .teambar button[aria-pressed="true"] span{color:inherit;opacity:.75}
+.t3page{display:flex;flex-direction:column;gap:16px;background:transparent;border:0;padding:0}
+.t3page > section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.t3page h3{font-size:19px}
+.t3ctl{display:flex;flex-wrap:wrap;gap:10px}
+.t3ctl label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);font-weight:600;min-width:0}
+.t3ctl select{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 10px;font-size:13px;min-width:180px;max-width:100%}
+.t3note{background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn);border-radius:4px;padding:10px 12px;font-size:12.5px;max-width:110ch}
+.t3grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.t3card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0;break-inside:avoid}
+.t3img .ph.xl{width:100%;aspect-ratio:auto;height:280px;border:0;border-radius:0}
+.t3img .ph.xl img{object-position:center 20%}
+.t3body{padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.t3name{all:unset;cursor:pointer;font-weight:700;font-size:15px;line-height:1.3}
+.t3name:hover{color:var(--accent)}
+.t3big{font-family:var(--f-mono);font-size:26px;font-weight:600;margin:4px 0}
+.t3big small{font-size:13px;color:var(--muted)}
+.t3l{display:flex;justify-content:space-between;gap:10px}.t3l span{color:var(--muted)}.t3l b{text-align:right;font-weight:600}
+.t3body hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
+.t3warn{color:var(--warn)}
+.t3fab{font-size:11px;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.t3link{color:var(--accent);font-size:12px;margin-top:4px}
+.t3sum{background:var(--sunk);border-radius:var(--r);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.t3sum span{font-size:12px;font-weight:600}.t3sum b{font-family:var(--f-mono);font-size:20px;font-weight:500}
+.t3bars{display:flex;flex-direction:column;gap:10px}
+.t3b{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:4px 10px;align-items:center;font-size:12px}
+.t3b > b{grid-column:1/-1;font-size:13px}
+.t3b > span{color:var(--muted)}
+.t3b i{display:block;height:14px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.t3b i em{display:block;height:100%;background:var(--accent)}
+.t3b i.w em{background:var(--warn)}
+.t3b .n{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.tablewrap{overflow-x:auto}
+.t3t{width:100%;border-collapse:collapse;font-size:12.5px}
+.t3t th{background:var(--ink);color:var(--surface);text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}
+.t3t td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.t3t .r{text-align:right}
+.t3t tr.tot td{font-weight:700}
+.t3st{font-size:11px;font-weight:700;white-space:nowrap}
+.t3st.ok{color:var(--good)} .t3st.stale,.t3st.partial{color:var(--warn)} .t3st.nowk,.t3st.first{color:var(--muted)}
+.t3find{display:flex;flex-direction:column}
+.t3find > div{padding:10px 0;border-bottom:1px solid var(--line)}
+.t3find b{font-size:13.5px}.t3find p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+@media print{
+  body.printing-t3 header.top, body.printing-t3 .teambar, body.printing-t3 .addbar, body.printing-t3 .viewbar, body.printing-t3 #mainView, body.printing-t3 #weekly, body.printing-t3 .no-print, body.printing-t3 .totop, body.printing-t3 #msg{display:none!important}
+  body.printing-t3{background:#fff;padding:0}
+  body.printing-t3 .t3page > section{break-inside:avoid-page;border-color:#ccc}
+  body.printing-t3 .t3grid{grid-template-columns:repeat(3,1fr)}
+}
 .listmore{width:100%;justify-content:center;margin-top:2px}
 .totop{position:fixed;right:16px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:0;width:52px;height:52px;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--surface);font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .totop span{font-size:10px;font-weight:600}
@@ -302,6 +350,7 @@ table.inv tr.sub td{font-weight:700;border-bottom:2px solid var(--line)}
     <div class="seg" role="group" aria-label="View" id="viewSeg">
       <button type="button" data-view="styles" aria-pressed="true" data-i="v_styles"></button>
       <button type="button" data-view="weekly" aria-pressed="false" data-i="v_weekly"></button>
+      <button type="button" data-view="top3" aria-pressed="false" data-i="v_top3"></button>
     </div>
   </div>
 
@@ -320,6 +369,7 @@ table.inv tr.sub td{font-weight:700;border-bottom:2px solid var(--line)}
     <main class="sheet" id="sheet"></main>
   </div>
   <div class="sheet" id="weekly" hidden></div>
+  <div class="sheet t3page" id="top3" hidden></div>
 </div>
 
 <button type="button" class="totop" id="toTop" hidden data-ia="totop">▲<span data-i="totop_s"></span></button>
@@ -429,6 +479,31 @@ const I18N = {
   }
 };
 Object.assign(I18N.ko, {
+  v_top3: 'TOP 3 분석', cf_group: '분석 카테고리', cf_ph_group: g => '자동: ' + g,
+  t3_title: g => g + ' Sales Report', t3_sub: (d, v) => d + ' 기준 · ' + v + ' · Tracker 추정 판매량', t3_allcat: '전체 카테고리',
+  t3_v_sea: 'SAE-A 생산 스타일만', t3_v_all: '전체 스타일', t3_v_other: '타사 스타일만',
+  t3_cat: '카테고리', t3_vend: '대상', t3_per: '주간 기간', t3_roll: '최근 7일 (마지막 수집일 기준)', t3_pdf: 'PDF 저장', t3_csv: 'CSV 받기',
+  t3_disclaimer: '※ 이 리포트는 Tracker의 추정 판매량(재고 감소량)을 기준으로 합니다. 오프라인 매장으로의 재고 이동(Store Allocation)과 기타 재고 조정도 판매로 잡힐 수 있어 실제 판매와 차이가 날 수 있습니다. 판매 추이와 Chase Order 판단을 위한 참고 지표로 활용해 주세요.',
+  t3_k_all: '전체 분석 대상', t3_k_ok: '주간 판매 집계 가능', t3_k_cum: '누적 추정 판매량', t3_k_wk: '주간 추정 판매량',
+  t3_period: (a, b, l, n) => '주간 집계 기간: ' + a + ' ~ ' + b + ' (' + l + ') · 비교 가능 ' + n + ' styles',
+  t3_none_t: '해당하는 스타일이 없습니다', t3_none_sea: '이 카테고리에 세아 표시된 스타일이 없습니다. 대상을 "전체 스타일"로 바꾸거나, 상품별 화면에서 세아 스타일을 표시해 주세요.', t3_none_s: '다른 카테고리나 팀을 골라 보세요.',
+  t3_s1: 'Cumulative Estimated Sales TOP 3', t3_s1_sub: '스타일별 첫 수집일부터 최신 수집일까지', t3_s1_share: 'Cumulative TOP 3 Sales Share',
+  t3_s2: 'Weekly Estimated Sales TOP 3', t3_s2_share: 'Weekly TOP 3 Sales Share', t3_nowk: '이 기간에 두 번 이상 수집된 스타일이 없어 주간 판매를 계산할 수 없습니다.',
+  t3_s3: '누적 vs 주간 판매 비교', t3_s3_note: '단위: pcs · 주간 판매량은 선택한 7일 기준', t3_cum: '누적 Sales', t3_wk: 'Weekly Sales',
+  t3_s4: 'Target Style List', t3_s4b: 'Stock & Restock 현황', t3_c_key: 'Style', t3_c_name: 'Style Name', t3_c_cr: '누적 순위', t3_c_wr: '주간 순위', t3_c_last: '최신 수집일', t3_c_prev: '직전 수집일', t3_c_status: 'Data Status',
+  t3_st_ok: 'OK', t3_st_stale: '최신 수집 아님', t3_st_partial: '주간 일부만 수집', t3_st_nowk: '주간 수집 없음', t3_st_first: '수집 1회 (판매 계산 전)',
+  t3_share_cum: '누적 판매 비중', t3_share_wk: '주간 판매 비중', t3_rank_wk: '주간 판매 순위', t3_rank_cum: '누적 판매 순위', t3_daily: '일평균 판매량',
+  t3_stock: '현재 재고', t3_restock: '최근 Restock', t3_colors: 'Color 수', t3_retail: 'Retail Price', t3_current: 'Current Price', t3_disc: 'Discount Rate', t3_disc_n: 'Discounted Colors',
+  t3_cover: 'Stock Coverage', t3_days: d => d + ' days', t3_chase: 'Chase Monitoring', t3_pdp: '상품 페이지',
+  t3_s5: 'Sales Key Findings', t3_f_cum_t: 'Cumulative Estimated Sales Leader', t3_f_cum: v => '누적 추정 판매량 ' + v + ' pcs로 분석 대상 중 1위입니다.',
+  t3_f_wk_t: 'Weekly Estimated Sales Leader', t3_f_wk: (a, b, v) => a + ' ~ ' + b + ' 기준 ' + v + ' pcs로 비교 가능 스타일 중 1위입니다.',
+  t3_f_jump_t: 'Weekly Sales Strength', t3_f_jump: (a, b) => '누적 순위 ' + a + '위 대비 주간 순위 ' + b + '위로 최근 판매가 강합니다.',
+  t3_f_rs_t: 'Restock Monitoring', t3_f_rs: v => '최근 수집 구간 Restock ' + v + ' pcs. 추가 공급과 판매 추이 확인 필요.',
+  t3_f_cc_t: 'Cumulative Sales Concentration', t3_f_cc: (v, p) => '누적 TOP 3 판매량은 ' + v + ' pcs로 전체 누적 판매량의 ' + p + '%를 차지합니다.',
+  t3_f_wc_t: 'Weekly Sales Concentration', t3_f_wc: (v, p) => '주간 TOP 3 판매량은 ' + v + ' pcs로 비교 가능 판매량의 ' + p + '%를 차지합니다.',
+  t3_f_chase: (u, d) => '현재 재고 ' + u + ' pcs, 주간 추정 판매량 기준 예상 재고 소진 기간 ' + d + '일. 재고 조정의 영향을 받을 수 있으니 참고 지표로 활용.',
+  t3_f_none_t: '특이사항 없음', t3_f_none: '수집 이력이 쌓이면 판매 강세, 재입고, 재고 소진 신호가 여기 나타납니다.',
+  t3_foot: '※ 출처: A&F Style Tracker 수집 데이터 (재고 스냅샷 차이로 계산한 추정치). 주간 기간은 선택한 7일, Stock Coverage = 현재 재고 ÷ 주간 일평균 판매량, Chase Monitoring은 30일 미만이면 MONITOR. 카테고리는 상품별 화면의 "분석 카테고리"에서 바꿀 수 있습니다.',
   team_aria: '팀 선택', team_all: '통합', team_all_s: 'A&F + Hollister 전체', team_1: '1팀 · A&F', team_2: '2팀 · Hollister',
   list_more: (n, all) => n + '개 더 보기 (전체 ' + all + '개)', list_less: '접기', totop: '맨 위로', totop_s: '위로',
   search: '이름·스타일 번호·카테고리·메모 검색',
@@ -458,6 +533,31 @@ Object.assign(I18N.ko, {
   w_nomark: '세아로 표시된 스타일이 아직 없습니다. 상품을 열고 "세아 스타일로 표시"를 눌러주세요.'
 });
 Object.assign(I18N.en, {
+  v_top3: 'TOP 3 analysis', cf_group: 'Analysis category', cf_ph_group: g => 'Auto: ' + g,
+  t3_title: g => g + ' Sales Report', t3_sub: (d, v) => 'As of ' + d + ' · ' + v + ' · Tracker estimated sales', t3_allcat: 'All categories',
+  t3_v_sea: 'SAE-A styles only', t3_v_all: 'All styles', t3_v_other: 'Other vendors only',
+  t3_cat: 'Category', t3_vend: 'Scope', t3_per: 'Week', t3_roll: 'Last 7 days (to latest capture)', t3_pdf: 'Save PDF', t3_csv: 'Download CSV',
+  t3_disclaimer: 'Estimated sales are inventory decreases between captures. Store allocations and other inventory adjustments count as sales here, so figures can differ from actual sales. Use them as a reference for trends and chase-order decisions.',
+  t3_k_all: 'Styles analysed', t3_k_ok: 'With weekly sales', t3_k_cum: 'Cumulative est. sales', t3_k_wk: 'Weekly est. sales',
+  t3_period: (a, b, l, n) => 'Week: ' + a + ' ~ ' + b + ' (' + l + ') · ' + n + ' comparable styles',
+  t3_none_t: 'No styles match', t3_none_sea: 'No Sae-A styles in this category. Switch scope to "All styles" or mark Sae-A styles on the style screen.', t3_none_s: 'Try another category or team.',
+  t3_s1: 'Cumulative Estimated Sales TOP 3', t3_s1_sub: 'From each style\'s first capture to its latest', t3_s1_share: 'Cumulative TOP 3 Sales Share',
+  t3_s2: 'Weekly Estimated Sales TOP 3', t3_s2_share: 'Weekly TOP 3 Sales Share', t3_nowk: 'No style was captured twice in this period, so weekly sales cannot be computed.',
+  t3_s3: 'Cumulative vs weekly sales', t3_s3_note: 'Units: pcs · weekly = the selected 7 days', t3_cum: 'Cumulative', t3_wk: 'Weekly',
+  t3_s4: 'Target Style List', t3_s4b: 'Stock & Restock', t3_c_key: 'Style', t3_c_name: 'Style Name', t3_c_cr: 'Cum. rank', t3_c_wr: 'Weekly rank', t3_c_last: 'Latest capture', t3_c_prev: 'Previous capture', t3_c_status: 'Data Status',
+  t3_st_ok: 'OK', t3_st_stale: 'Not recent', t3_st_partial: 'Partial week', t3_st_nowk: 'No capture this week', t3_st_first: 'Captured once',
+  t3_share_cum: 'Share of cumulative', t3_share_wk: 'Share of weekly', t3_rank_wk: 'Weekly rank', t3_rank_cum: 'Cumulative rank', t3_daily: 'Daily average',
+  t3_stock: 'Current stock', t3_restock: 'Latest restock', t3_colors: 'Colors', t3_retail: 'Retail Price', t3_current: 'Current Price', t3_disc: 'Discount Rate', t3_disc_n: 'Discounted Colors',
+  t3_cover: 'Stock Coverage', t3_days: d => d + ' days', t3_chase: 'Chase Monitoring', t3_pdp: 'Product page',
+  t3_s5: 'Sales Key Findings', t3_f_cum_t: 'Cumulative Estimated Sales Leader', t3_f_cum: v => 'First among the styles analysed with ' + v + ' pcs cumulative.',
+  t3_f_wk_t: 'Weekly Estimated Sales Leader', t3_f_wk: (a, b, v) => 'First among comparable styles with ' + v + ' pcs for ' + a + ' ~ ' + b + '.',
+  t3_f_jump_t: 'Weekly Sales Strength', t3_f_jump: (a, b) => 'Weekly rank ' + b + ' against cumulative rank ' + a + ': selling strongly lately.',
+  t3_f_rs_t: 'Restock Monitoring', t3_f_rs: v => 'Restock of ' + v + ' pcs in the latest capture. Watch supply and sales.',
+  t3_f_cc_t: 'Cumulative Sales Concentration', t3_f_cc: (v, p) => 'Cumulative TOP 3: ' + v + ' pcs, ' + p + '% of the total.',
+  t3_f_wc_t: 'Weekly Sales Concentration', t3_f_wc: (v, p) => 'Weekly TOP 3: ' + v + ' pcs, ' + p + '% of comparable sales.',
+  t3_f_chase: (u, d) => 'Stock ' + u + ' pcs, about ' + d + ' days left at the weekly pace. Inventory adjustments can affect this; use as a reference.',
+  t3_f_none_t: 'Nothing notable', t3_f_none: 'Sales strength, restocks and sell-through signals appear here as captures build up.',
+  t3_foot: 'Source: A&F Style Tracker captures (estimates from stock snapshots). Week = the selected 7 days; Stock Coverage = stock ÷ weekly daily average; Chase Monitoring = MONITOR under 30 days. Change a style\'s category with "Analysis category" on the style screen.',
   team_aria: 'Team', team_all: 'All', team_all_s: 'A&F + Hollister', team_1: 'Team 1 · A&F', team_2: 'Team 2 · Hollister',
   list_more: (n, all) => 'Show ' + n + ' more (' + all + ' in all)', list_less: 'Show less', totop: 'Back to top', totop_s: 'Top',
   search: 'Search name, style no., category, notes',
@@ -616,12 +716,12 @@ function fmtTime(iso){ if (!iso) return '–'; try { return new Intl.DateTimeFor
 
 /* ---------- render ---------- */
 function render(){
-  const wk = state.view === 'weekly';
-  $('#mainView').hidden = wk; $('#weekly').hidden = !wk;
+  const v = state.view;
+  $('#mainView').hidden = v !== 'styles'; $('#weekly').hidden = v !== 'weekly'; $('#top3').hidden = v !== 'top3';
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-  if (wk) renderWeekly(); else { renderList(); renderSheet(); }
+  if (v === 'weekly') renderWeekly(); else if (v === 'top3') renderTop3(); else { renderList(); renderSheet(); }
 }
-const CF = ['styleNo', 'alias', 'season', 'vendor', 'note'];
+const CF = ['styleNo', 'alias', 'group', 'season', 'vendor', 'note'];
 const cf = s => s.custom || {};
 const nameOf = s => cf(s).alias || s.name;
 function filtered(){
@@ -827,7 +927,8 @@ function customHtml(s){
   const c = cf(s);
   if (state.editing === s.key) {
     return '<form class="cform" id="cform" autocomplete="off">' + CF.map(k => '<label class="' + (k === 'note' ? 'wide' : '') + '"><span>' + esc(t('cf_' + k)) + '</span>' +
-      (k === 'note' ? '<textarea name="' + k + '" rows="2" maxlength="1000">' + esc(c[k] || '') + '</textarea>' : '<input name="' + k + '" value="' + esc(c[k] || '') + '" maxlength="' + (k === 'alias' ? 120 : 80) + '" placeholder="' + esc(t('cf_ph_' + k)) + '">') + '</label>').join('') +
+      (k === 'note' ? '<textarea name="' + k + '" rows="2" maxlength="1000">' + esc(c[k] || '') + '</textarea>' : '<input name="' + k + '" value="' + esc(c[k] || '') + '" maxlength="' + (k === 'alias' ? 120 : 80) + '" placeholder="' + esc(k === 'group' ? t('cf_ph_group', autoGroup(s)) : t('cf_ph_' + k)) + '"' + (k === 'group' ? ' list="grpList"' : '') + '>') + '</label>').join('') +
+      '<datalist id="grpList">' + [...new Set(state.styles.map(groupOf))].sort().map(g => '<option value="' + esc(g) + '">').join('') + '</datalist>' +
       '<div class="cbtns"><button type="submit" class="btn small primary">' + esc(t('cf_save')) + '</button><button type="button" class="btn small" id="cfCancel">' + esc(t('cf_cancel')) + '</button><span class="note">' + esc(t('cf_hint')) + '</span></div></form>';
   }
   const parts = CF.filter(k => k !== 'alias' && c[k]).map(k => '<span class="cfv' + (k === 'note' ? ' note-v' : '') + '"><i>' + esc(t('cf_' + k)) + '</i>' + esc(c[k]) + '</span>');
@@ -914,6 +1015,167 @@ function weeklyModel(){
   const has = styles.some(s => Object.values(W[s.key]).some(w => !w.onlyFirst));
   return { styles, cur, weeks, W, cell, tot, sea, oth, has };
 }
+/* ---------- TOP 3 analysis (weekly TOP 3 report, folded in from the team's Sales Intelligence app) ---------- */
+// Analysis group: a team member's choice (custom.group) wins; otherwise guessed from the site category and name.
+const GROUPS = [
+  ['Fleece', /hoodie|sweatshirt|sweatpant|jogger|fleece|\bsunday\b|half-zip|crew sweat/i],
+  ['Sweaters', /sweater|cardigan|pullover knit|\bknit\b/i],
+  ['Outerwear', /jacket|coat|outerwear|vest|puffer|parka|blazer/i],
+  ['Dresses', /dress|jumpsuit|romper|skort/i],
+  ['Bottoms', /jean|pant|trouser|short|skirt|legging|bottom/i],
+  ['Activewear', /active|ypb|athletic|sport/i],
+  ['Tops', /top|tee|t-shirt|tank|cami|shirt|bodysuit|blouse|polo|henley|baby tee|layering/i],
+  ['Sleep & Lounge', /sleep|pajama|lounge|boxer|underwear|bralette|intimate/i]
+];
+function autoGroup(s){
+  const txt = (s.category || '') + ' ' + (s.name || '') + ' ' + (s.department || '');
+  const g = GROUPS.find(([, re]) => re.test(txt));
+  const gender = /^men|men's|\bmale\b|^m$/i.test((s.category || '').split('›')[0].trim() || s.gender || '') && !/women/i.test(s.category || '') ? 'Mens' : (/kids|boys|girls/i.test(s.category || '') ? 'Kids' : 'Womens');
+  return (s.bs === 'hol' ? 'HCO ' : 'A&F ') + gender + ' - ' + (g ? g[0] : 'Other');
+}
+const groupOf = s => cf(s).group || autoGroup(s);
+
+function top3Load(){
+  if (state.t3 && state.t3.loadedAt === state.loadedAt) return Promise.resolve(state.t3);
+  return api('/api/daily?since=2020-01-01').then(j => {
+    const all = {};
+    (j.ok ? j.daily : []).forEach(d => { (all[d.key] = all[d.key] || []).push(d); });
+    Object.values(all).forEach(a => a.sort((x, y) => x.date < y.date ? -1 : 1));
+    state.t3 = Object.assign(state.t3 || {}, { all, loadedAt: state.loadedAt, ok: !!j.ok });
+    return state.t3;
+  });
+}
+function top3Model(){
+  const T = state.t3 || {}, all = T.all || {};
+  const pool = state.styles.filter(s => state.brand === 'all' || s.bs === state.brand);
+  const groups = [...new Set(pool.map(groupOf))].sort();
+  const g = T.group && (T.group === '*' || groups.includes(T.group)) ? T.group : (groups.find(x => /fleece/i.test(x)) || groups[0] || '*');
+  const vend = T.vend || 'sea';
+  const styles = pool.filter(s => (g === '*' || groupOf(s) === g) && (vend === 'all' || (vend === 'sea') === !!s.seaa));
+  // period: rolling 7 days ending at the latest capture among these styles, or a Mon–Sun week
+  const latest = styles.reduce((m, s) => { const a = all[s.key]; const d = a && a.length ? a[a.length - 1].date : null; return d && d > m ? d : m; }, '');
+  const per = T.per || 'roll';
+  let start, end;
+  if (per === 'roll') { end = latest || todayStr(); start = addDays(end, -7); }
+  else { start = addDays(per, -1); end = addDays(per, 6); }
+  const rows = styles.map(s => {
+    const a = all[s.key] || [];
+    const real = a.filter(d => !d.first);
+    const cum = real.reduce((x, d) => x + (d.s || 0), 0);
+    const inWk = real.filter(d => d.date > start && d.date <= end);
+    const wk = inWk.reduce((x, d) => x + (d.s || 0), 0);
+    const last = a[a.length - 1];
+    const lastRecv = [...a].reverse().find(d => (d.r || 0) > 0);
+    const before = a.filter(d => d.date <= start).length > 0;
+    let status = 'ok';
+    if (!real.length) status = 'first';
+    else if (!inWk.length) status = 'nowk';
+    else if (!before) status = 'partial';
+    if (last && last.date < addDays(end, -3)) status = status === 'ok' ? 'stale' : status;
+    const st = stats(s);
+    const cs = s.colors || [];
+    const disc = cs.filter(c => c.list && c.offer != null && c.offer < c.list).map(c => Math.round((1 - c.offer / c.list) * 100));
+    const daily = wk / 7;
+    return { s, cum, wk, has: !!inWk.length, status, last: last ? last.date : null, prev: a.length > 1 ? a[a.length - 2].date : null,
+      units: s.units != null ? s.units : st.units, recv: lastRecv ? lastRecv.r : 0, recvDate: lastRecv ? lastRecv.date : null, colors: cs.length,
+      list: [Math.min(...cs.map(c => c.list || Infinity)), Math.max(...cs.map(c => c.list || 0))],
+      offer: [st.minO, st.maxO], disc: disc.length ? [Math.min(...disc), Math.max(...disc)] : [0, 0], discN: disc.length,
+      badges: [...new Set(cs.flatMap(c => c.badges || []))], cover: daily > 0 ? Math.round((s.units || st.units) / daily) : null };
+  });
+  const byCum = [...rows].sort((a, b) => b.cum - a.cum);
+  const byWk = rows.filter(r => r.has).sort((a, b) => b.wk - a.wk);
+  byCum.forEach((r, i) => { r.cumRank = i + 1; });
+  byWk.forEach((r, i) => { r.wkRank = i + 1; });
+  const cumTot = rows.reduce((x, r) => x + r.cum, 0), wkTot = byWk.reduce((x, r) => x + r.wk, 0);
+  const weeks = []; let w = weekStart(todayStr()); for (let i = 0; i < 10; i++) { weeks.push(w); w = addDays(w, -7); }
+  return { groups, g, vend, per, start: addDays(start, 1), end, rows, byCum, byWk, cumTot, wkTot, weeks, latest };
+}
+const T3_COVER_WARN = 30;
+function t3Card(r, rank, kind, M){
+  const s = r.s, big = kind === 'cum' ? r.cum : r.wk;
+  const share = kind === 'cum' ? (M.cumTot ? r.cum / M.cumTot : 0) : (M.wkTot ? r.wk / M.wkTot : 0);
+  const rng = (a, b, f) => a == null || !isFinite(a) ? '–' : (a === b ? f(a) : f(a) + ' – ' + f(b));
+  const line = (k, v, cls) => '<div class="t3l"><span>' + esc(k) + '</span><b class="' + (cls || '') + '">' + v + '</b></div>';
+  const cover = r.cover == null ? '–' : t('t3_days', r.cover);
+  const chase = r.cover == null ? '–' : (r.cover < T3_COVER_WARN ? '<span class="t3warn">MONITOR</span>' : 'NORMAL');
+  return '<article class="t3card"><div class="t3img">' + (s.img ? photo({ thumb: heroUrl(s, 360), color: s.name }, 'xl') : '') + '</div><div class="t3body">' +
+    '<span class="label">TOP ' + rank + ' · ' + esc(cf(s).styleNo || s.key) + (s.seaa ? ' · SAE-A' : '') + '</span>' +
+    '<button type="button" class="t3name" data-open="' + esc(s.key) + '">' + esc(nameOf(s)) + '</button>' +
+    '<div class="t3big">' + fmtN(big) + ' <small>pcs</small></div>' +
+    line(kind === 'cum' ? t('t3_share_cum') : t('t3_share_wk'), (share * 100).toFixed(1) + '%') +
+    line(kind === 'cum' ? t('t3_rank_wk') : t('t3_rank_cum'), (kind === 'cum' ? r.wkRank : r.cumRank) || '–') +
+    (kind === 'wk' ? line(t('t3_daily'), fmtN(Math.round(r.wk / 7)) + ' pcs') : '') +
+    line(t('t3_stock'), fmtN(r.units) + ' pcs') + line(t('t3_restock'), r.recv ? fmtN(r.recv) + ' pcs' + (r.recvDate ? ' (' + md(r.recvDate) + ')' : '') : '–') +
+    line(t('t3_colors'), r.colors) + '<hr>' +
+    line(t('t3_retail'), rng(r.list[0], r.list[1], fmt$)) + line(t('t3_current'), rng(r.offer[0], r.offer[1], fmt$)) +
+    line(t('t3_disc'), r.discN ? rng(r.disc[0], r.disc[1], v => v + '%') : '0%', r.discN ? 't3warn' : '') +
+    line(t('t3_disc_n'), r.discN + ' / ' + r.colors) + (r.badges.length ? line('Badge', esc(r.badges.join(' / '))) : '') + '<hr>' +
+    line(t('t3_cover'), cover) + line(t('t3_chase'), chase) +
+    (s.fabric ? '<p class="t3fab">' + esc(s.fabric) + '</p>' : '') +
+    '<a class="t3link" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(t('t3_pdp')) + ' ↗</a></div></article>';
+}
+function renderTop3(){
+  const el = $('#top3');
+  if (!state.t3 || state.t3.loadedAt !== state.loadedAt) { el.innerHTML = '<section><p class="note">' + esc(t('h_loading')) + '</p></section>'; top3Load().then(() => { if (state.view === 'top3') renderTop3(); }); return; }
+  const M = top3Model();
+  state.t3.group = M.g; state.t3.last = M;
+  const opt = (v, l, sel) => '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(l) + '</option>';
+  const perLabel = M.per === 'roll' ? t('t3_roll') : md(M.per) + ' ~ ' + md(addDays(M.per, 6));
+  let h = '<section class="t3head"><div class="shead"><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><h2>' + esc(t('t3_title', M.g === '*' ? t('t3_allcat') : M.g)) + '</h2>' +
+    '<p class="wnote">' + esc(t('t3_sub', todayStr(), t('t3_v_' + M.vend))) + '</p></div>' +
+    '<div class="actions no-print"><button type="button" class="btn small" id="t3pdf">' + esc(t('t3_pdf')) + '</button><button type="button" class="btn small" id="t3csv">' + esc(t('t3_csv')) + '</button></div></div>' +
+    '<div class="t3ctl no-print"><label><span>' + esc(t('t3_cat')) + '</span><select id="t3group">' + opt('*', t('t3_allcat'), M.g === '*') + M.groups.map(x => opt(x, x, x === M.g)).join('') + '</select></label>' +
+    '<label><span>' + esc(t('t3_vend')) + '</span><select id="t3vend">' + ['sea', 'all', 'other'].map(v => opt(v, t('t3_v_' + v), v === M.vend)).join('') + '</select></label>' +
+    '<label><span>' + esc(t('t3_per')) + '</span><select id="t3per">' + opt('roll', t('t3_roll'), M.per === 'roll') + M.weeks.map(w => opt(w, md(w) + ' ~ ' + md(addDays(w, 6)) + (w === weekStart(todayStr()) ? ' (' + t('w_open') + ')' : ''), w === M.per)).join('') + '</select></label></div>' +
+    '<div class="t3note">' + esc(t('t3_disclaimer')) + '</div>' +
+    '<div class="kpis">' + kpi(t('t3_k_all'), fmtN(M.rows.length) + ' styles', '') + kpi(t('t3_k_ok'), fmtN(M.byWk.length) + ' styles', '') +
+    kpi(t('t3_k_cum'), fmtN(M.cumTot) + ' pcs', '') + kpi(t('t3_k_wk'), fmtN(M.wkTot) + ' pcs', M.start + ' ~ ' + M.end) + '</div>' +
+    '<p class="wnote">' + esc(t('t3_period', M.start, M.end, perLabel, M.byWk.length)) + '</p></section>';
+  if (!M.rows.length) { el.innerHTML = h + '<section><div class="empty"><b>' + esc(t('t3_none_t')) + '</b><span>' + esc(t(M.vend === 'sea' ? 't3_none_sea' : 't3_none_s')) + '</span></div></section>'; return; }
+  const top = (arr, kind) => '<div class="t3grid">' + arr.slice(0, 3).map((r, i) => t3Card(r, i + 1, kind, M)).join('') + '</div>';
+  const cumTop = M.byCum.slice(0, 3).reduce((x, r) => x + r.cum, 0), wkTop = M.byWk.slice(0, 3).reduce((x, r) => x + r.wk, 0);
+  h += '<section><h3>1. ' + esc(t('t3_s1')) + '</h3><p class="wnote">' + esc(t('t3_s1_sub')) + '</p>' + top(M.byCum, 'cum') +
+    '<div class="t3sum"><span>' + esc(t('t3_s1_share')) + '</span><b>' + fmtN(cumTop) + ' pcs / ' + (M.cumTot ? (cumTop / M.cumTot * 100).toFixed(1) : '0') + '%</b></div></section>';
+  h += '<section><h3>2. ' + esc(t('t3_s2')) + '</h3><p class="wnote">' + esc(M.start + ' ~ ' + M.end + ' (7 Days)') + '</p>' +
+    (M.byWk.length ? top(M.byWk, 'wk') + '<div class="t3sum"><span>' + esc(t('t3_s2_share')) + '</span><b>' + fmtN(wkTop) + ' pcs / ' + (M.wkTot ? (wkTop / M.wkTot * 100).toFixed(1) : '0') + '%</b></div>' : '<div class="empty"><span>' + esc(t('t3_nowk')) + '</span></div>') + '</section>';
+  const maxC = Math.max(1, ...M.rows.map(r => r.cum)), maxW = Math.max(1, ...M.rows.map(r => r.wk));
+  h += '<section><h3>3. ' + esc(t('t3_s3')) + '</h3><div class="t3bars">' + M.byCum.map(r =>
+    '<div class="t3b"><b>' + esc(nameOf(r.s)) + '</b><span>' + esc(t('t3_cum')) + '</span><i><em style="width:' + (r.cum / maxC * 100).toFixed(1) + '%"></em></i><span class="n">' + fmtN(r.cum) + '</span>' +
+    '<span>' + esc(t('t3_wk')) + '</span><i class="w"><em style="width:' + (r.wk / maxW * 100).toFixed(1) + '%"></em></i><span class="n">' + (r.has ? fmtN(r.wk) : '–') + '</span></div>').join('') +
+    '</div><p class="wnote">' + esc(t('t3_s3_note')) + '</p></section>';
+  h += '<section><h3>4. ' + esc(t('t3_s4')) + '</h3><div class="tablewrap"><table class="t3t"><thead><tr><th>' + esc(t('t3_c_key')) + '</th><th>' + esc(t('t3_c_name')) + '</th><th class="r">' + esc(t('t3_cum')) + '</th><th class="r">' + esc(t('t3_wk')) + '</th><th class="r">' + esc(t('t3_c_cr')) + '</th><th class="r">' + esc(t('t3_c_wr')) + '</th><th>' + esc(t('t3_c_last')) + '</th><th>' + esc(t('t3_c_status')) + '</th></tr></thead><tbody>' +
+    M.byCum.map(r => '<tr><td class="mono">' + esc(cf(r.s).styleNo || r.s.key) + '</td><td><button type="button" class="linklike" data-open="' + esc(r.s.key) + '">' + esc(nameOf(r.s)) + '</button>' + (r.s.seaa ? ' <span class="tag sea">SAE-A</span>' : '') + '</td><td class="r num">' + fmtN(r.cum) + '</td><td class="r num">' + (r.has ? fmtN(r.wk) : '–') + '</td><td class="r num">' + r.cumRank + '</td><td class="r num">' + (r.wkRank || '–') + '</td><td class="num">' + esc(r.last || '–') + '</td><td><span class="t3st ' + r.status + '">' + esc(t('t3_st_' + r.status)) + '</span></td></tr>').join('') +
+    '<tr class="tot"><td></td><td>TOTAL</td><td class="r num">' + fmtN(M.cumTot) + '</td><td class="r num">' + fmtN(M.wkTot) + '</td><td colspan="4"></td></tr></tbody></table></div>';
+  const stockRows = [...M.rows].sort((a, b) => b.units - a.units);
+  h += '<h3 style="margin-top:8px">' + esc(t('t3_s4b')) + '</h3><div class="tablewrap"><table class="t3t"><thead><tr><th>' + esc(t('t3_c_name')) + '</th><th class="r">' + esc(t('t3_stock')) + '</th><th class="r">' + esc(t('t3_restock')) + '</th><th>' + esc(t('t3_c_prev')) + '</th><th>' + esc(t('t3_c_last')) + '</th></tr></thead><tbody>' +
+    stockRows.map(r => '<tr><td>' + esc(nameOf(r.s)) + '</td><td class="r num">' + fmtN(r.units) + ' pcs</td><td class="r num">' + (r.recv ? fmtN(r.recv) + ' pcs' : '–') + '</td><td class="num">' + esc(r.prev || '–') + '</td><td class="num">' + esc(r.last || '–') + '</td></tr>').join('') +
+    '<tr class="tot"><td>TOTAL STOCK</td><td class="r num">' + fmtN(M.rows.reduce((x, r) => x + (r.units || 0), 0)) + ' pcs</td><td colspan="3"></td></tr></tbody></table></div></section>';
+  h += '<section><h3>5. ' + esc(t('t3_s5')) + '</h3><div class="t3find">' + top3Findings(M).map(([a, b]) => '<div><b>' + esc(a) + '</b><p>' + esc(b) + '</p></div>').join('') + '</div></section>';
+  h += '<p class="wnote" style="padding:0 4px">' + esc(t('t3_foot')) + '</p>';
+  el.innerHTML = h;
+}
+function top3Findings(M){
+  const out = [], n = r => nameOf(r.s);
+  if (M.byCum[0] && M.byCum[0].cum) out.push([n(M.byCum[0]) + ' – ' + t('t3_f_cum_t'), t('t3_f_cum', fmtN(M.byCum[0].cum))]);
+  if (M.byWk[0] && M.byWk[0].wk) out.push([n(M.byWk[0]) + ' – ' + t('t3_f_wk_t'), t('t3_f_wk', M.start, M.end, fmtN(M.byWk[0].wk))]);
+  const jump = M.byWk.filter(r => r.cumRank - r.wkRank >= 2).sort((a, b) => (b.cumRank - b.wkRank) - (a.cumRank - a.wkRank))[0];
+  if (jump) out.push([n(jump) + ' – ' + t('t3_f_jump_t'), t('t3_f_jump', jump.cumRank, jump.wkRank)]);
+  const rs = [...M.rows].filter(r => r.recv >= 1000).sort((a, b) => b.recv - a.recv)[0];
+  if (rs) out.push([n(rs) + ' – ' + t('t3_f_rs_t'), t('t3_f_rs', fmtN(rs.recv))]);
+  if (M.cumTot && M.rows.length > 3) { const v = M.byCum.slice(0, 3).reduce((x, r) => x + r.cum, 0); out.push([t('t3_f_cc_t'), t('t3_f_cc', fmtN(v), (v / M.cumTot * 100).toFixed(1))]); }
+  if (M.wkTot && M.byWk.length > 3) { const v = M.byWk.slice(0, 3).reduce((x, r) => x + r.wk, 0); out.push([t('t3_f_wc_t'), t('t3_f_wc', fmtN(v), (v / M.wkTot * 100).toFixed(1))]); }
+  M.rows.filter(r => r.cover != null && r.cover < T3_COVER_WARN).sort((a, b) => a.cover - b.cover).forEach(r => out.push([n(r) + ' – Chase Monitoring', t('t3_f_chase', fmtN(r.units), r.cover)]));
+  if (!out.length) out.push([t('t3_f_none_t'), t('t3_f_none')]);
+  return out;
+}
+function top3Csv(){
+  const M = state.t3 && state.t3.last; if (!M) return;
+  const rows = [['category', 'vendor', 'period_start', 'period_end', 'style_key', 'style_no', 'style', 'sae_a', 'cumulative_est_sales', 'weekly_est_sales', 'cum_rank', 'weekly_rank', 'stock', 'latest_restock', 'stock_cover_days', 'retail_min', 'retail_max', 'current_min', 'current_max', 'discounted_colors', 'colors', 'last_capture', 'status', 'url']];
+  M.byCum.forEach(r => rows.push([M.g === '*' ? 'All' : M.g, M.vend, M.start, M.end, r.s.key, cf(r.s).styleNo || '', nameOf(r.s), r.s.seaa ? 'Y' : 'N', r.cum, r.has ? r.wk : '', r.cumRank, r.wkRank || '', r.units, r.recv || 0, r.cover == null ? '' : r.cover,
+    isFinite(r.list[0]) ? r.list[0] : '', r.list[1] || '', r.offer[0] == null ? '' : r.offer[0], r.offer[1] == null ? '' : r.offer[1], r.discN, r.colors, r.last || '', t('t3_st_' + r.status), r.s.url]));
+  downloadCsv(('TOP3_' + (M.g === '*' ? 'All' : M.g) + '_' + M.end).replace(/[\\/:*?"<>|&]+/g, '').replace(/\s+/g, '_') + '.csv', '\ufeff' + rows.map(r => r.map(v => { const x = String(v == null ? '' : v); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\n'));
+}
+
 function renderWeekly(){
   const el = $('#weekly'), M = weeklyModel();
   const { weeks, cur, sea, oth, tot, cell } = M;
@@ -978,6 +1240,21 @@ function weeklyChart(M){
 }
 $('#viewSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; render(); });
 $('#seaSeg').addEventListener('click', e => { const b = e.target.closest('[data-sea]'); if (!b) return; state.sea = b.dataset.sea; document.querySelectorAll('[data-sea]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderList(); });
+$('#top3').addEventListener('change', e => {
+  const id = e.target.id; if (!state.t3) return;
+  if (id === 't3group') state.t3.group = e.target.value;
+  else if (id === 't3vend') state.t3.vend = e.target.value;
+  else if (id === 't3per') state.t3.per = e.target.value;
+  else return;
+  renderTop3();
+});
+$('#top3').addEventListener('click', e => {
+  const ob = e.target.closest('[data-open]');
+  if (ob) { state.sel = ob.dataset.open; state.view = 'styles'; state.sec = 'all'; render(); window.scrollTo({ top: 0 }); return; }
+  if (e.target.closest('#t3csv')) { top3Csv(); return; }
+  if (e.target.closest('#t3pdf')) { document.body.classList.add('printing-t3'); window.print(); setTimeout(() => document.body.classList.remove('printing-t3'), 500); }
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('printing-t3'));
 $('#weekly').addEventListener('click', async e => {
   const ob = e.target.closest('[data-open]');
   if (ob) { state.sel = ob.dataset.open; state.view = 'styles'; state.sec = 'all'; render(); return; }
