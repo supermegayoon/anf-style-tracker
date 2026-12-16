@@ -64,8 +64,8 @@ function rvGrab(){
       else if (typeof v === 'object' && /context|secondary|tag|badge|recommend|fit|size|age|height|location/i.test(k)) { try { var t = JSON.stringify(v); if (t.length < 800) extra[k] = v; } catch (e) {} }
     });
     if (Object.keys(extra).length) item.extra = extra;
-    var sig = item.id || (item.author + '|' + item.date + '|' + String(item.text).slice(0, 80));
-    if (seen[sig]) return; seen[sig] = 1;
+    var sig = item.author + '|' + (item.text ? String(item.text).slice(0, 120) : 't:' + item.title);
+    if (seen[sig] || (item.id && seen['id:' + item.id])) return; seen[sig] = 1; if (item.id) seen['id:' + item.id] = 1;
     if (out.items.length < 300) out.items.push(item);
   }
   // 1) page data

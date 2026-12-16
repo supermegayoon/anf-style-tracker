@@ -93,6 +93,10 @@ let ri = await post('/api/ingest', withRv);
 assert.equal(ri.status, 200); assert.equal(ri.j.reviews.saved, 2); assert.equal(ri.j.reviews.count, 57);
 ri = await post('/api/ingest', withRv);
 assert.equal(ri.j.reviews.saved, 0);
+// the same review arriving again under another id (another source on the page) is not a new review
+const dupRv = JSON.parse(JSON.stringify(withRv)); dupRv.reviews.items = [Object.assign({}, withRv.reviews.items[0], { id: 'dom-77', title: 'kim' }), Object.assign({}, withRv.reviews.items[0], { id: 'dom-78' })];
+ri = await post('/api/ingest', dupRv);
+assert.equal(ri.j.reviews.saved, 0);
 const wd = JSON.parse(JSON.stringify(withRv)); wd.reviews = { store: 'wd', rating: null, count: null, items: [], diag: { seo: 0 } };
 assert.equal((await post('/api/ingest', wd)).status, 200);
 const rvs = await get('/api/reviews?key=' + fixture.key);

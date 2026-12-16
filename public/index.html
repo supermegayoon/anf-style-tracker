@@ -49,6 +49,16 @@ header.top h1{font-size:30px;font-weight:800;line-height:1.05}
 header.top h1 span{color:var(--accent)}
 header.top p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.teambar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teambar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:10px 14px;cursor:pointer;min-width:0}
+.teambar button b{font-size:15px}
+.teambar button span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.teambar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.teambar button[aria-pressed="true"] span{color:inherit;opacity:.75}
+.listmore{width:100%;justify-content:center;margin-top:2px}
+.totop{position:fixed;right:16px;bottom:20px;z-index:50;display:flex;flex-direction:column;align-items:center;gap:0;width:52px;height:52px;justify-content:center;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--surface);font-size:15px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.totop span{font-size:10px;font-weight:600}
+.totop[hidden]{display:none}
 .topright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -258,6 +268,12 @@ table.inv tr.sub td{font-weight:700;border-bottom:2px solid var(--line)}
     </div>
   </header>
 
+  <nav class="teambar" id="teamBar" data-ia="team_aria">
+    <button type="button" data-team="all" aria-pressed="true"><b data-i="team_all"></b><span data-i="team_all_s"></span></button>
+    <button type="button" data-team="anf" aria-pressed="false"><b data-i="team_1"></b><span>Abercrombie &amp; Fitch</span></button>
+    <button type="button" data-team="hol" aria-pressed="false"><b data-i="team_2"></b><span>Hollister</span></button>
+  </nav>
+
   <form class="addbar" id="addForm" autocomplete="off">
     <label class="label" for="addInput" data-i="add_label"></label>
     <div class="addrow">
@@ -292,11 +308,6 @@ table.inv tr.sub td{font-weight:700;border-bottom:2px solid var(--line)}
   <div class="main" id="mainView">
     <aside class="rail">
       <div class="filters">
-        <div class="seg" role="group" aria-label="Brand" id="brandSeg">
-          <button type="button" data-brand="all" aria-pressed="true" data-i="f_all"></button>
-          <button type="button" data-brand="anf" aria-pressed="false">A&amp;F</button>
-          <button type="button" data-brand="hol" aria-pressed="false">Hollister</button>
-        </div>
         <div class="seg" role="group" aria-label="Vendor" id="seaSeg">
           <button type="button" data-sea="all" aria-pressed="true" data-i="g_all"></button>
           <button type="button" data-sea="sea" aria-pressed="false" data-i="g_sea"></button>
@@ -311,6 +322,7 @@ table.inv tr.sub td{font-weight:700;border-bottom:2px solid var(--line)}
   <div class="sheet" id="weekly" hidden></div>
 </div>
 
+<button type="button" class="totop" id="toTop" hidden data-ia="totop">▲<span data-i="totop_s"></span></button>
 <script src="/bm.js"></script>
 <script>
 (function(){
@@ -417,6 +429,8 @@ const I18N = {
   }
 };
 Object.assign(I18N.ko, {
+  team_aria: '팀 선택', team_all: '통합', team_all_s: 'A&F + Hollister 전체', team_1: '1팀 · A&F', team_2: '2팀 · Hollister',
+  list_more: (n, all) => n + '개 더 보기 (전체 ' + all + '개)', list_less: '접기', totop: '맨 위로', totop_s: '위로',
   search: '이름·스타일 번호·카테고리·메모 검색',
   cf_styleNo: '스타일 번호', cf_alias: '표시 이름', cf_season: '시즌', cf_vendor: '공장·벤더', cf_note: '메모',
   cf_ph_styleNo: '예: SA26-1234', cf_ph_alias: '비우면 사이트 상품명', cf_ph_season: '예: FA26', cf_ph_vendor: '예: 세아 베트남 1공장',
@@ -444,6 +458,8 @@ Object.assign(I18N.ko, {
   w_nomark: '세아로 표시된 스타일이 아직 없습니다. 상품을 열고 "세아 스타일로 표시"를 눌러주세요.'
 });
 Object.assign(I18N.en, {
+  team_aria: 'Team', team_all: 'All', team_all_s: 'A&F + Hollister', team_1: 'Team 1 · A&F', team_2: 'Team 2 · Hollister',
+  list_more: (n, all) => 'Show ' + n + ' more (' + all + ' in all)', list_less: 'Show less', totop: 'Back to top', totop_s: 'Top',
   search: 'Search name, style no., category, notes',
   cf_styleNo: 'Style no.', cf_alias: 'Display name', cf_season: 'Season', cf_vendor: 'Factory / vendor', cf_note: 'Notes',
   cf_ph_styleNo: 'e.g. SA26-1234', cf_ph_alias: 'Blank uses the site name', cf_ph_season: 'e.g. FA26', cf_ph_vendor: 'e.g. Sae-A Vietnam #1',
@@ -512,7 +528,7 @@ const cmpP = (a, b) => { const x = rankP(a), y = rankP(b); return x[0] - y[0] ||
 const cmpS = (a, b) => { const i = SEC_ORDER.indexOf(a), j = SEC_ORDER.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || String(a).localeCompare(String(b)); };
 
 
-const state = { styles: [], daily: {}, sel: null, brand: 'all', q: '', sec: 'all', hist: [], histKey: null, confirmDel: false, statusKey: 'st_wait', view: 'styles', sea: 'all', badHist: 0, loaded: false, loadedAt: 0, admin: '', rv: null, rvKey: null, rvTag: null, rvAll: false, editing: null };
+const state = { styles: [], daily: {}, sel: null, brand: 'all', q: '', sec: 'all', hist: [], histKey: null, confirmDel: false, statusKey: 'st_wait', view: 'styles', sea: 'all', badHist: 0, loaded: false, loadedAt: 0, admin: '', rv: null, rvKey: null, rvTag: null, rvAll: false, editing: null, listAll: false };
 
 /* ---------- bookmarklet (public/bm.js) ---------- */
 function buildBM(){ return window.anfBookmarklet(LANG); }
@@ -620,7 +636,11 @@ function renderList(){
   const rows = filtered();
   if (!state.styles.length) { el.innerHTML = '<div class="empty"><b>' + esc(t('e_t')) + '</b><span>' + esc(t('e_s')) + '</span></div>'; return; }
   if (!rows.length) { el.innerHTML = '<div class="empty">' + esc(t('e_f')) + '</div>'; return; }
-  el.innerHTML = rows.map(s => {
+  const LIMIT = 15;
+  const selIdx = rows.findIndex(r => r.key === state.sel);
+  const showN = state.listAll ? rows.length : Math.max(LIMIT, selIdx + 1);
+  const more = rows.length - showN;
+  el.innerHTML = rows.slice(0, showN).map(s => {
     const st = stats(s);
     const px = st.minO == null ? '–' : (st.minO === st.maxO ? fmt$(st.minO) : fmt$(st.minO) + '–' + fmt$(st.maxO));
     const lead = (s.colors || []).find(c => c.id === s.productId) || (s.colors || [])[0];
@@ -633,12 +653,12 @@ function renderList(){
       '<span class="num">' + esc(t('colors_n', st.colors)) + ' · ' + esc(t('units_n', st.units)) + '</span>' +
       (st.out ? '<span class="num" style="color:var(--warn)">' + esc(t('out_n', st.out)) + '</span>' : '') +
       '<span class="num">' + esc(s.date || '') + '</span></span></button>';
-  }).join('');
+  }).join('') + (more > 0 ? '<button type="button" class="btn listmore" id="listMore">' + esc(t('list_more', more, rows.length)) + '</button>' : (state.listAll && rows.length > LIMIT ? '<button type="button" class="btn listmore" id="listLess">' + esc(t('list_less')) + '</button>' : ''));
 }
 function kpi(l, v, sub, cls){ return '<div class="kpi"><span class="label">' + esc(l) + '</span><span class="v ' + (cls || '') + '">' + v + '</span><span class="s">' + esc(sub || '') + '</span></div>'; }
 function renderSheet(){
   const el = $('#sheet');
-  const s = state.styles.find(x => x.key === state.sel) || filtered()[0];
+  const s = state.styles.find(x => x.key === state.sel && (state.brand === 'all' || x.bs === state.brand)) || filtered()[0];
   if (!s) { el.innerHTML = '<section><div class="label">' + esc(t('sp')) + '</div><h2 style="font-size:22px">' + esc(t('sh_t')) + '</h2><p class="note" style="max-width:62ch;margin:0">' + esc(t('sh_s')) + '</p></section>'; return; }
   if (s.key !== state.sel) state.sel = s.key;
   loadHist(s.key); loadReviews(s.key);
@@ -794,7 +814,7 @@ function reviewsHtml(s){
     h += '<div class="rvlist">' + shown.map(r => {
       const flat = []; if (r.extra && typeof r.extra === 'object') Object.entries(r.extra).forEach(([k, v]) => { if (v && typeof v === 'object') Object.entries(v).forEach(([k2, v2]) => { flat.push([k2, v2 && typeof v2 === 'object' ? (v2.Value || v2.value || v2.ValueLabel || '') : v2]); }); else flat.push([k, v]); });
       const ex = flat.filter(([k, v]) => v !== '' && v != null && typeof v !== 'object' && /size|fit|height|age|bodytype|body|purchased|location|recommend/i.test(k)).slice(0, 4);
-      return '<article class="rv"><div class="rvh">' + stars(r.rating) + (r.title ? '<b>' + esc(r.title) + '</b>' : '') + '</div>' +
+      return '<article class="rv"><div class="rvh">' + stars(r.rating) + (r.title && r.title !== r.author ? '<b>' + esc(r.title) + '</b>' : '') + '</div>' +
         (r.text ? '<p>' + esc(r.text) + '</p>' : '') +
         '<div class="note">' + [r.author, r.date ? String(r.date).slice(0, 10) : ''].filter(Boolean).map(esc).join(' · ') +
         (ex.length ? ' · ' + ex.map(([k, v]) => esc(k) + ': ' + esc(String(v))).join(' · ') : '') + '</div></article>';
@@ -902,7 +922,7 @@ function renderWeekly(){
   const seaL = tot(sea, lastWk, 's'), othL = tot(oth, lastWk, 's');
   const brandSeg = '<div class="seg" role="group" aria-label="Brand">' + [['all', t('f_all')], ['anf', 'A&F'], ['hol', 'Hollister']].map(([k, l]) => '<button type="button" data-wbrand="' + k + '" aria-pressed="' + (state.brand === k) + '">' + esc(l) + '</button>').join('') + '</div>';
   let h = '<section><div class="shead"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><h2>' + esc(t('w_title')) + '</h2><p class="wnote">' + esc(t('w_sub')) + '</p></div>' +
-    '<div class="actions">' + brandSeg + '<button type="button" class="btn small" id="wcsv">' + esc(t('w_csv')) + '</button></div></div>';
+    '<div class="actions"><button type="button" class="btn small" id="wcsv">' + esc(t('w_csv')) + '</button></div></div>';
   if (state.badHist) h += '<div class="msg info">' + esc(t('w_bad', state.badHist)) + '</div>';
   if (!M.has) {
     el.innerHTML = h + '<div class="empty"><b>' + esc(t('w_none_t')) + '</b><span>' + esc(t('w_none_s')) + '</span></div></section>' + weeklyTable(M);
@@ -962,7 +982,7 @@ $('#weekly').addEventListener('click', async e => {
   const ob = e.target.closest('[data-open]');
   if (ob) { state.sel = ob.dataset.open; state.view = 'styles'; state.sec = 'all'; render(); return; }
   const bb = e.target.closest('[data-wbrand]');
-  if (bb) { state.brand = bb.dataset.wbrand; document.querySelectorAll('#brandSeg [data-brand]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.brand === state.brand))); renderWeekly(); return; }
+  if (bb) { setTeam(bb.dataset.wbrand); return; }
   if (e.target.closest('#wcsv')) {
     const M = weeklyModel();
     const rows = [['group', 'brand', 'style_no', 'style', 'collection_id', 'week_start', 'est_units_sold', 'est_revenue_usd', 'units_received', 'end_stock']];
@@ -977,9 +997,27 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   LANG = b.dataset.lang; try { localStorage.setItem('anf-lang', LANG); } catch (e) {}
   $('#addMsg').hidden = true; applyStatic(); render();
 }));
-$('#brandSeg').addEventListener('click', e => { const b = e.target.closest('button[data-brand]'); if (!b) return; state.brand = b.dataset.brand; document.querySelectorAll('[data-brand]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderList(); });
+// Team switch: 1팀 = A&F, 2팀 = Hollister, 통합 = both. Remembered per browser and shareable as ?team=1 / ?team=2.
+const TEAM_Q = { '1': 'anf', '2': 'hol', all: 'all', anf: 'anf', hol: 'hol' };
+function setTeam(team, quiet){
+  state.brand = TEAM_Q[team] || 'all';
+  try { localStorage.setItem('anf-team', state.brand); } catch (e) {}
+  try { const u = new URL(location.href); if (state.brand === 'all') u.searchParams.delete('team'); else u.searchParams.set('team', state.brand === 'anf' ? '1' : '2'); history.replaceState(null, '', u); } catch (e) {}
+  document.querySelectorAll('[data-team]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.team === state.brand)));
+  document.title = 'Style Tracker' + (state.brand === 'all' ? '' : ' · ' + t(state.brand === 'anf' ? 'team_1' : 'team_2'));
+  const cur = state.styles.find(x => x.key === state.sel);
+  if (cur && state.brand !== 'all' && cur.bs !== state.brand) state.sel = null;
+  state.listAll = false;
+  if (!quiet) render();
+}
+$('#teamBar').addEventListener('click', e => { const b = e.target.closest('button[data-team]'); if (b) setTeam(b.dataset.team); });
+(function(){ let tm = null; try { tm = new URL(location.href).searchParams.get('team'); } catch (e) {} if (!tm) { try { tm = localStorage.getItem('anf-team'); } catch (e) {} } setTeam(tm || 'all', true); })();
+$('#q').addEventListener('input', () => { state.listAll = false; });
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
-$('#list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; state.sel = b.dataset.key; state.sec = 'all'; state.confirmDel = false; render(); if (window.matchMedia('(max-width:900px)').matches) $('#sheet').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('#listMore')) { state.listAll = true; renderList(); return; }
+  if (e.target.closest('#listLess')) { state.listAll = false; renderList(); $('#mainView').scrollIntoView({ block: 'start' }); return; }
+  const b = e.target.closest('.item'); if (!b) return; state.sel = b.dataset.key; state.sec = 'all'; state.confirmDel = false; render(); if (window.matchMedia('(max-width:900px)').matches) $('#sheet').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('#sheet').addEventListener('submit', async e => {
   if (e.target.id !== 'cform') return;
   e.preventDefault();
@@ -1080,11 +1118,18 @@ $('#adminForm').addEventListener('submit', async e => {
   else { state.admin = ''; $('#adminMsg').textContent = t('ad_bad'); }
   applyAdmin(); render();
 });
+(function(){
+  const b = $('#toTop');
+  const onScroll = () => { b.hidden = window.scrollY < 600; };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
 window.addEventListener('focus', () => { if (Date.now() - state.loadedAt > 60000) loadAll().then(render); });
 applyStatic(); render();
 loadAll().then(() => {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h && state.styles.some(s => s.key === h)) state.sel = h;
+  const hs = h && state.styles.find(s => s.key === h);
+  if (hs) { if (state.brand !== 'all' && hs.bs !== state.brand) setTeam('all', true); state.sel = h; }
   render();
 });
 })();
